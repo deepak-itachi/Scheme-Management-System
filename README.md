@@ -1,6 +1,6 @@
 # Scheme Records
 
-This software is made for the Dean's Office, to assist the office in handling and maintaining student schemes.
+This software is made for the dean's office, to assist the office in handling and maintaining student schemes.
 
 - Find students by register number, department, UG or PG, and batch
 - See each student's claims by year of study and semester
