@@ -1,0 +1,13 @@
+{
+  "host": "127.0.0.1",
+  "port": 8080,
+  "dataFolder": "data",
+  "secondBackupFolder": "",
+  "backupsToKeep": 30,
+  "onlyTenDigitRegisterNumbers": true,
+  "signOutAfterMinutes": 30,
+  "behindHttpsProxy": false,
+  "httpsCertificateFile": "",
+  "httpsKeyFile": "",
+  "allowNetworkWithoutHttps": false
+}

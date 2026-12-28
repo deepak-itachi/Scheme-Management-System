@@ -1,0 +1,12 @@
+{
+  "name": "scheme-records",
+  "version": "1.1.4",
+  "private": true,
+  "description": "Student scheme records: search, maintain, import from Excel and report",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}
