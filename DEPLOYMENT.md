@@ -1,8 +1,28 @@
 # Deployment guide
 
-Choose **A** for one Windows computer, or **B** for a server or the university's cloud. Then read "Before real data" and "Backups". They apply to both.
+Choose **A** to install it as a normal Windows program, **B** to run it from its folder with Node.js, or **C** for a server or the university's cloud. Then read "Before real data" and "Backups". They apply to all three.
 
-## A. One Windows computer
+## A. Install it as a Windows program
+
+Needs 64-bit Windows 10 or 11. Nothing else has to be installed, and it works without internet.
+
+1. Copy `Scheme-Records-Setup-<version>.exe` to the computer and double-click it. The setup file is not digitally signed, so Windows may show "Windows protected your PC": choose *More info*, then *Run anyway*. Only do this for a file that came directly from the person who maintains this program.
+2. It installs for the signed-in Windows user, without an administrator password, and opens. Later, open **Scheme Records** from the desktop or the Start menu.
+3. Create the first account. It is the administrator.
+
+Each computer, and each Windows user on it, has separate records.
+
+| What | Where or how |
+| --- | --- |
+| Records, backups and `config.json` | `%LOCALAPPDATA%\SchemeRecords`. In the program: press Alt, then *File*, *Open data folder* |
+| Update | Run the newer setup file. The records stay |
+| Remove | Windows *Settings*, *Apps*. **The records stay** in the folder above; delete that folder yourself if they must go |
+| Forgotten password | Run `Reset password.bat` in `%LOCALAPPDATA%\Programs\scheme-records` |
+| Restore a backup, or bring records from another computer | Close the program, run `Restore backup.bat` in the same folder, and drag the backup file into its window. This replaces all accounts and records with those in the backup |
+
+To build the setup file: `npm install`, then `npm run installer`. It appears in `dist`. On Linux, Wine is needed.
+
+## B. Run it from its folder on one Windows computer
 
 1. Install **Node.js LTS** (version 24 or 26) from <https://nodejs.org>, using the Windows Installer.
 2. Unzip this folder to a permanent place on the computer's own drive, such as `C:\SchemeRecords`. Do not run it from a USB stick, a network drive, OneDrive or Google Drive, because syncing can damage the database.
@@ -14,7 +34,7 @@ Keep the black window open while working. Closing it stops the program, and the 
 
 Only this computer can open the program with these settings.
 
-## B. A server or the university's cloud
+## C. A server or the university's cloud
 
 Ask the people who run the cloud for these:
 
@@ -77,11 +97,11 @@ These records include community and family income, so they are personal data. As
 
 ## Backups
 
-- A full copy is made each day the program runs and before every import, in `data/backups`. The newest 30 are kept.
+- A full copy is made each day the program runs and before every import, in `data/backups` (installed program: `%LOCALAPPDATA%\SchemeRecords\data\backups`). The newest 30 are kept.
 - **Set a second folder on another drive.** Without it, a failed disk loses the data and the backups together. In `config.json`, use forward slashes: `"secondBackupFolder": "E:/SchemeBackups"`. Restart the program, open **Account** and choose **Back up now** to check it.
 - Backups contain all student data, so protect them like the database.
 
-To restore one, stop the program, open a command window in this folder and run:
+To restore one with the installed program, see A. Otherwise stop the program, open a command window in this folder and run:
 
 ```
 node tools/restore-backup.js 2026-01-31_090000_daily.db
@@ -117,7 +137,8 @@ Restart the program after a change.
 
 | Problem | What to do |
 | --- | --- |
-| "Node.js is not installed" | Do step A1, then open the program again |
+| The installed program reports an error | Details are in `program.log` in its data folder |
+| "Node.js is not installed" | Do step B1, then open the program again |
 | "already running, or another program uses port 8080" | If the browser shows another program, change `port` in `config.json`, for example to 8090 |
 | "config.json could not be read" | A comma or quote is missing, or a folder name has a single `\`. Use `/` |
 | Import says "Excel shortened this register number" | In Excel, format the column as Number with 0 decimals, save, and import again |

@@ -28,9 +28,10 @@ Until it is known, the batch shows only the joining year.
 | `lib/auth.js` | Accounts, passwords and sign-in |
 | `lib/app.js` | Web server |
 | `public/` | The pages |
+| `desktop/` | The installed Windows program: its window, icon and setup file |
 | `tools/` | Create an administrator, reset a password, restore a backup |
 | `test/` | Automatic tests: `npm test` |
 | `data/` | Created on first start: the database and its backups. **This is the student data.** |
 
-It needs only Node.js 22.13 or newer. There is nothing else to install, and it works without internet.
+The Windows setup file includes everything (built with Electron and electron-builder). Run from its folder, it needs only Node.js 22.13 or newer. It works without internet.
 The database is SQLite, a relational database kept in one file. Excel files are read with [ExcelJS](https://github.com/exceljs/exceljs) (MIT licence), included in `public/vendor`. The typeface is Anek Latin by Ek Type (SIL Open Font License), included in `public/fonts`. Nothing is loaded from the internet. `public/logo.png` (the Anna University emblem) and `public/campus.webp` (the campus photo on the sign-in page) can be replaced by files with the same names.

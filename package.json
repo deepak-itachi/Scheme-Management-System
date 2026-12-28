@@ -1,12 +1,64 @@
 {
   "name": "scheme-records",
-  "version": "1.1.4",
+  "version": "1.2.0",
   "private": true,
   "description": "Student scheme records: search, maintain, import from Excel and report",
-  "main": "server.js",
-  "engines": { "node": ">=22.13" },
+  "main": "desktop/main.js",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
-    "test": "node --disable-warning=ExperimentalWarning --test"
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "desktop": "electron .",
+    "installer": "electron-builder --win --x64 --publish never"
+  },
+  "productName": "Scheme Records",
+  "author": "deepak",
+  "build": {
+    "appId": "in.scheme-records.desktop",
+    "publish": null,
+    "asar": false,
+    "productName": "Scheme Records",
+    "directories": {
+      "output": "dist",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "lib/**",
+      "public/**",
+      "tools/**",
+      "desktop/main.js",
+      "desktop/icon.png",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "en-GB"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "desktop/icon.ico",
+      "extraFiles": [
+        {
+          "from": "desktop/help",
+          "to": "."
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Scheme Records",
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false,
+      "artifactName": "Scheme-Records-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
   }
 }
